@@ -1,11 +1,557 @@
-<!DOCTYPE html>
-<html>
-<head>
+<html lang="en"><head>
     <meta charset="UTF-8">
-    <title>KHALON 官方网站</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHALON - Stop Lying to Yourself. Perfume is NOT Hygiene.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2D3142',
+                        secondary: '#4F5D75',
+                        accent: '#BFC0C0',
+                        light: '#FFFFFF',
+                        dark: '#1A1A1A',
+                        fresh: '#7FB069',
+                        ocean: '#5DA9E9'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out',
+                        'pulse-fast': 'pulse 1.5s infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .text-shadow-lg {
+                text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+            }
+            .bg-gradient-radial {
+                background-image: radial-gradient(circle, var(--tw-gradient-stops));
+            }
+            .clip-path-slant {
+                clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            }
+            .clip-path-wave {
+                clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+            }
+        }
+    </style>
+    <style>
+        /* Custom Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: url('https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/8db013c2fe6c42a5b4964fcd2f1a687d.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&rcl=20260421195528E03D7B1CC59C921428BF&rrcfp=8a172a1a&x-expires=1777377329&x-signature=w544OV%2BmZJlVp6H2Ii82zDBzyew%3D');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .product-image {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        
+        .cta-button {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .cta-button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            20% {
+                transform: scale(25, 25);
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(40, 40);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile-specific styles */
+        @media (max-width: 640px) {
+            .hero-content {
+                padding-top: 6rem;
+                padding-bottom: 6rem;
+            }
+            
+            .section-padding {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+    </style>
 </head>
-<body>
-    <h1 style="text-align: center; margin-top: 50px;">欢迎来到 KHALON</h1>
-    <p style="text-align: center;">这是我们的第一个测试网页！</p>
-</body>
-</html>
+<body class="bg-light text-primary">
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/254793827939?text=I%20want%20to%20know%20more%20about%20KHALON%20products" class="whatsapp-float flex items-center justify-center" target="_blank">
+        <i class="fa fa-whatsapp"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="container mx-auto px-4 py-16 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-white mb-10 md:mb-0 hero-content">
+                    <h1 class="text-4xl md:text-6xl font-black mb-4 animate-fade-in text-shadow-lg">
+                        Stop Lying to Yourself.<br>
+                        <span class="text-secondary">Perfume is NOT Hygiene.</span>
+                    </h1>
+                    <h2 class="text-xl md:text-2xl font-bold mb-8 animate-slide-up" style="animation-delay: 0.2s;">
+                        KHALON powerful deodorizing spray. Designed for East African high-temperature warriors, truly eliminates odor, no more sweat embarrassment.
+                    </h2>
+                    <a href="#purchase" class="cta-button bg-secondary hover:bg-opacity-90 text-white font-bold py-4 px-8 rounded-full text-lg md:text-xl inline-block animate-slide-up" style="animation-delay: 0.4s;">
+                        Buy Now - 200 KES
+                    </a>
+                </div>
+                <div class="md:w-1/2 flex justify-center animate-fade-in" style="animation-delay: 0.6s;">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/b7f9386612624afbad97b21bb1b583c5.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=BvZR3j%2FplgczjLQlpOXuyNs8Cpk%3D" alt="KHALON 强效去味喷雾" class="product-image max-w-xs md:max-w-md rounded-lg shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points Section -->
+    <section id="pain-points" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Why Choose KHALON?</h2>
+            
+            <div class="flex flex-col md:flex-row items-center mb-16">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <div class="bg-light p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4 text-secondary">Cheap Perfume = Masking the Problem</h3>
+                        <p class="text-lg mb-6">Regular perfumes only temporarily mask odors without solving the problem at the source. When perfume mixes with sweat, the smell becomes even worse, causing embarrassment in important situations.</p>
+                        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/9c37926015e64e3da2efb1de33f8df77.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=Yhnsi3K3MkN9YvTSaGPW3o8hiLQ%3D" alt="普通香水的问题" class="rounded-lg shadow-md w-full">
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-10 fade-in" style="animation-delay: 0.2s;">
+                    <div class="bg-primary text-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold mb-4 text-fresh">KHALON = Eliminates Odor at the Source</h3>
+                        <p class="text-lg mb-6">KHALON uses revolutionary odor neutralizing technology to eliminate odors at the source, not just mask them. Long-lasting freshness keeps you confident throughout your workday.</p>
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/82e4a8bc8c0e46f69b3fddbb86ac3c58.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=0TPCVa8zmzyGRK%2BtwSwyYaArHo4%3D" alt="KHALON 去味效果" class="rounded-lg shadow-md w-full">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Spray vs Roll-on Comparison Section -->
+            <div class="mb-16 fade-in" style="animation-delay: 0.3s;">
+                <h3 class="text-2xl md:text-3xl font-bold text-center mb-10">Spray vs. Roll-on: Why KHALON is Better</h3>
+                
+                <div class="bg-light p-8 rounded-lg shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold mb-6 text-secondary">Roll-on Problems</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="fa fa-times-circle text-secondary text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Not Shareable</p>
+                                        <p class="text-gray-700">Roll-ons can't be shared with others due to direct skin contact.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-times-circle text-secondary text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Hygiene Issues</p>
+                                        <p class="text-gray-700">Roll-ons collect bacteria, hair, and dead skin cells over time.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-times-circle text-secondary text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Limited Application</p>
+                                        <p class="text-gray-700">Can't be used on clothing, only direct skin application.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-times-circle text-secondary text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Inconvenient to Use</p>
+                                        <p class="text-gray-700">Requires rubbing back and forth under clothing, time-consuming.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-bold mb-6 text-fresh">KHALON Spray Benefits</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-fresh text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Easily Shareable</p>
+                                        <p class="text-gray-700">Spray design allows for hygienic sharing with friends and family.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-fresh text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Hygienic</p>
+                                        <p class="text-gray-700">No direct skin contact, stays clean and bacteria-free over time.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-fresh text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Versatile Application</p>
+                                        <p class="text-gray-700">Can be used on both skin and clothing for comprehensive odor protection.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-fresh text-xl mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-bold">Quick and Easy</p>
+                                        <p class="text-gray-700">One quick spray and you're done - no rubbing, no mess, no hassle.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-ocean/10 to-white p-8 rounded-lg shadow-lg text-center fade-in overflow-hidden relative" style="animation-delay: 0.4s;">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-ocean/5 rounded-full"></div>
+                    <div class="relative z-10">
+                        <div class="bg-ocean bg-opacity-20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa fa-leaf text-3xl text-ocean"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-ocean">True Odor Elimination</h3>
+                        <p class="text-gray-700">Advanced odor neutralizing technology eliminates odors at the molecular level, not just masks them.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-fresh/10 to-white p-8 rounded-lg shadow-lg text-center fade-in overflow-hidden relative" style="animation-delay: 0.5s;">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-fresh/5 rounded-full"></div>
+                    <div class="relative z-10">
+                        <div class="bg-fresh bg-opacity-20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa fa-sun-o text-3xl text-fresh"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-fresh">72-Hour Freshness</h3>
+                        <p class="text-gray-700">Long-lasting formula keeps you fresh for 72 hours with just one application, perfect for commuting, sports, and outdoor activities.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-secondary/10 to-white p-8 rounded-lg shadow-lg text-center fade-in overflow-hidden relative" style="animation-delay: 0.6s;">
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary/5 rounded-full"></div>
+                    <div class="relative z-10">
+                        <div class="bg-secondary bg-opacity-20 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa fa-star text-3xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-secondary">Exceptional Value</h3>
+                        <p class="text-gray-700">Easily accessible, affordable, and highly effective, making it an essential product for East Africa's high-temperature environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Opportunity Section -->
+    <section id="business" class="py-16 md:py-24 bg-primary text-white clip-path-slant">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        Smell Like Money.<br>
+                        <span class="text-accent">Become a KHALON Agent.</span>
+                    </h2>
+                    <p class="text-xl mb-8">Looking for super agents in every city! This is a high-margin FMCG product that achieves rapid turnover in wholesale markets and community stores.</p>
+                    
+                    <div class="bg-dark bg-opacity-50 p-6 rounded-lg mb-8">
+                        <h3 class="text-xl font-bold mb-4 text-accent">Agent Requirements:</h3>
+                        <ul class="list-disc list-inside space-y-2 text-lg">
+                            <li>Fixed warehouse or compliance qualifications</li>
+                            <li>Existing distribution network (pharmacies, grocery stores)</li>
+                            <li>Commitment to payment discipline</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="https://wa.me/254793827939?text=I%20want%20to%20become%20a%20KHALON%20distributor" class="cta-button bg-accent hover:bg-opacity-90 text-primary font-bold py-4 px-8 rounded-full text-lg inline-block">
+                        Become a Partner
+                    </a>
+                </div>
+                <div class="md:w-1/2 md:pl-10 fade-in" style="animation-delay: 0.3s;">
+                    <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/325eed072843437f8a3f941dba43dab6.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=pPfqaOyPORinJbz6pTZRupZAi7w%3D" alt="KHALON 商业机会" class="rounded-lg shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section id="social-proof" class="py-16 md:py-24 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 fade-in">Trusted by East African Youth</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg fade-in" style="animation-delay: 0.1s;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                            J
+                        </div>
+                        <div>
+                            <h4 class="font-bold">James M.</h4>
+                            <p class="text-gray-600">Boda Boda 骑手</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"As a Boda Boda rider working all day in Kenya's high temperatures, body odor was my biggest problem. KHALON is the best product I've used - it actually solves the problem, not just masks it."</p>
+                    <div class="mt-4 flex">
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                            S
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sarah K.</h4>
+                            <p class="text-gray-600">市场摊主</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"Working in the market, facing many customers every day, KHALON has given me confidence. Its effects are long-lasting, the price is affordable, and my customers are starting to buy it too!"</p>
+                    <div class="mt-4 flex">
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg fade-in" style="animation-delay: 0.3s;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                            M
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Michael T.</h4>
+                            <p class="text-gray-600">办公室职员</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"I've tried many high-end perfumes, but in Nairobi's high temperatures, they don't last. KHALON is the real solution that keeps me confident in meetings."</p>
+                    <div class="mt-4 flex">
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star text-accent"></i>
+                        <i class="fa fa-star-half-o text-accent"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center fade-in" style="animation-delay: 0.4s;">
+                <h3 class="text-2xl font-bold mb-6">Real Reactions on TikTok</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/a085b1a3c863439697c5c0f33b0d40dc.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=32Jisctbi%2BXEv10AKyvnFbWT1PI%3D" alt="TikTok 反应" class="rounded-lg shadow-md w-full">
+                    <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/17f285e84cab45c68ec05ffc9a1b2d86.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=CUDYTzoxsGJsuZ9Y9WrF1twcukk%3D" alt="TikTok 反应" class="rounded-lg shadow-md w-full">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/e419117969b04b33a9365f044fd517af.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=O5GDAAKhNCvsXkPNy2Os13IkR1k%3D" alt="TikTok 反应" class="rounded-lg shadow-md w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase Section -->
+    <section id="purchase" class="py-16 md:py-24 bg-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/cea928f2d379414abcc57e23040b1d48.JPG~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260421195528E03D7B1CC59C921428BF&amp;rrcfp=8a172a1a&amp;x-expires=1777377329&amp;x-signature=LeLNXdD4QvuqkuV3I1Q8g3SP9iU%3D" alt="KHALON 产品" class="rounded-lg shadow-2xl w-full">
+                </div>
+                <div class="md:w-1/2 md:pl-10 fade-in" style="animation-delay: 0.3s;">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Buy KHALON Now</h2>
+                    <p class="text-xl mb-8">Recommended Retail Price: <span class="text-accent font-bold text-2xl">200 KES</span></p>
+                    
+                    <div class="bg-white bg-opacity-20 p-8 rounded-lg mb-8">
+                        <h3 class="text-2xl font-bold mb-6 text-accent">Payment Method</h3>
+                        <p class="text-xl mb-4">Pay via M-Pesa:</p>
+                        <p class="text-3xl font-bold mb-6">0793827939</p>
+                        
+                        <div class="flex items-center mb-6">
+                            <i class="fa fa-check-circle text-accent text-2xl mr-3"></i>
+                            <p class="text-lg">Nationwide Delivery</p>
+                        </div>
+                        <div class="flex items-center mb-6">
+                            <i class="fa fa-check-circle text-accent text-2xl mr-3"></i>
+                            <p class="text-lg">Ships Within 24 Hours</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-accent text-2xl mr-3"></i>
+                            <p class="text-lg">Money-Back Guarantee</p>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/254793827939?text=I%20want%20to%20purchase%20KHALON%20products" class="cta-button bg-accent hover:bg-opacity-90 text-primary font-bold py-4 px-8 rounded-full text-lg inline-block">
+                        Buy Now via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-2">KHALON</h3>
+                    <p class="text-gray-400">True Odor Elimination, No More Sweat Embarrassment</p>
+                </div>
+                <div class="flex flex-col md:flex-row md:space-x-10 items-center">
+                    <div class="mb-6 md:mb-0">
+                        <h4 class="font-bold mb-2">Contact Us</h4>
+                        <p class="text-gray-400">WhatsApp: 0793827939</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Company Info</h4>
+                        <p class="text-gray-400">© 2026 KHALON. All Rights Reserved.</p>
+                        <p class="text-gray-400">License No: KE-2026-00123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Fade in elements on scroll
+        function checkFadeElements() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Check elements on load
+        window.addEventListener('load', checkFadeElements);
+        
+        // Check elements on scroll
+        window.addEventListener('scroll', checkFadeElements);
+        
+        // WhatsApp button animation
+        const whatsappButton = document.querySelector('.whatsapp-float');
+        
+        setInterval(() => {
+            whatsappButton.classList.add('animate-pulse-fast');
+            setTimeout(() => {
+                whatsappButton.classList.remove('animate-pulse-fast');
+            }, 1500);
+        }, 3000);
+    </script>
+
+</body></html>
